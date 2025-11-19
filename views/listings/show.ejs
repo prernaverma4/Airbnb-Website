@@ -1,0 +1,62 @@
+<% layout("/listings/layouts/boilerplate") -%>
+<body>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <h3>listing details:</h3>
+        </div>
+            <div class="card col-6 offset-2">
+                <% let imageUrl; %>
+                <% if (listing.image && typeof listing.image === 'object' && listing.image.url) { %>
+                    <% imageUrl = listing.image; %>
+                <% } else if (listing.image && typeof listing.image === 'string') { %>
+                    <% imageUrl = listing.image; %>
+                    <% } else { %>
+                        <% imageUrl = "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGdvYXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60"; %>
+                <% } %>
+                <img src="<%=imageUrl%>" alt="listing-image">
+                <div class="card-body">
+                    <p><b><%=listing.title%></b><br>
+                        <%=listing.description%> <br>
+                        &#8377;<%=listing.price.toLocaleString("en-IN")%> <br>
+                        <%=listing.location%> <br>
+                        <%=listing.country%> <br>
+
+                    </p>
+
+                </div>
+            </div>
+            <div class="col-1">
+                <a href="/listings/<%=listing.id%>/edit" class="btn btn-dark edit">Edit</a>
+            </div>
+
+            <div class="col-1">
+                <form  method="POST" action="/listings/<%=listing.id%>?_method=DELETE">
+                    <button class="btn btn-dark">Delete</button>
+                </form>
+            </div>
+            <hr>
+
+            <div class="col-8 offset-3">
+                <h4>Leave a Review</h4>
+                <form action="/listings/<%=listing.id%>/reviews" method="POST" novalidate class="needs-validation">
+                    <div class="mb-3 mt-2">
+                        <label for="rating" class="form-label">Rating</label>
+                        <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range" >
+                    </div>
+                    <div class="mb-3 mt-2">
+                        <label for="comment" class="form-label">Comments</label>
+                        <input type="text" name="review[comment]" id="comment" class="form-control" required>
+                        <div class="invalid-feedback"> Please enter your comments</div>
+                    </div>
+                    <button class="mb-3 mt-2">Sumbit</button>
+
+                </form>
+                <hr>
+               <h4>All Review</h4>
+               <p><%=listing.reviews %></p>
+            </div>
+        </div>
+    </div>
+    <script src="/css/js/script.js"></script>
+    
+</body>
